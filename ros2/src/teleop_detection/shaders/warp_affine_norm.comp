@@ -1,0 +1,91 @@
+#version 450
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(std430, binding = 0) readonly buffer SrcBuffer {
+  uint src_words[];
+};
+
+layout(std430, binding = 1) writeonly buffer DstBuffer {
+  float dst_floats[];
+};
+
+layout(push_constant) uniform PushConsts {
+  int src_w;
+  int src_h;
+  int src_stride_bytes;
+  int dst_w;
+  int dst_h;
+  int layout_mode;       // 0 = HWC RGB, 1 = NCHW RGB, 2 = NCHW BGR
+  int dst_float_offset;  // Element offset into dst_floats (for batching)
+  float inv_m00;
+  float inv_m01;
+  float inv_m02;
+  float inv_m10;
+  float inv_m11;
+  float inv_m12;
+  float mean0;
+  float mean1;
+  float mean2;
+  float scale0;
+  float scale1;
+  float scale2;
+  int src_channels;      // 1 = mono8 (broadcast to RGB), 3 = rgb8
+  float border_value;    // Constant out-of-bounds border value (e.g. 114.0 for RTMDet, 0.0 for RTMPose)
+} pc;
+
+float load_u8(uint byte_idx) {
+  uint w = src_words[byte_idx >> 2u];
+  uint shift = (byte_idx & 3u) << 3u;
+  return float((w >> shift) & 0xFFu);
+}
+
+vec3 sample_rgb(int x, int y) {
+  if (x < 0 || y < 0 || x >= pc.src_w || y >= pc.src_h) {
+    return vec3(pc.border_value);
+  }
+  if (pc.src_channels == 1) {
+    uint base = uint(y) * uint(pc.src_stride_bytes) + uint(x);
+    float g = load_u8(base);
+    return vec3(g, g, g);
+  }
+  uint base = uint(y) * uint(pc.src_stride_bytes) + uint(x) * 3u;
+  return vec3(load_u8(base), load_u8(base + 1u), load_u8(base + 2u));
+}
+
+void main() {
+  uint dx = gl_GlobalInvocationID.x;
+  uint dy = gl_GlobalInvocationID.y;
+  if (int(dx) >= pc.dst_w || int(dy) >= pc.dst_h) {
+    return;
+  }
+
+  float sx = pc.inv_m00 * float(dx) + pc.inv_m01 * float(dy) + pc.inv_m02;
+  float sy = pc.inv_m10 * float(dx) + pc.inv_m11 * float(dy) + pc.inv_m12;
+
+  int x0 = int(floor(sx));
+  int y0 = int(floor(sy));
+  float fx = sx - float(x0);
+  float fy = sy - float(y0);
+
+  vec3 c00 = sample_rgb(x0, y0);
+  vec3 c10 = sample_rgb(x0 + 1, y0);
+  vec3 c01 = sample_rgb(x0, y0 + 1);
+  vec3 c11 = sample_rgb(x0 + 1, y0 + 1);
+  vec3 rgb = mix(mix(c00, c10, fx), mix(c01, c11, fx), fy);
+
+  uint base = uint(pc.dst_float_offset);
+  if (pc.layout_mode == 0) {
+    uint idx = base + (dy * uint(pc.dst_w) + dx) * 3u;
+    dst_floats[idx + 0u] = (rgb.r - pc.mean0) * pc.scale0;
+    dst_floats[idx + 1u] = (rgb.g - pc.mean1) * pc.scale1;
+    dst_floats[idx + 2u] = (rgb.b - pc.mean2) * pc.scale2;
+  } else {
+    uint plane = uint(pc.dst_w) * uint(pc.dst_h);
+    uint pix = dy * uint(pc.dst_w) + dx;
+    vec3 c = (pc.layout_mode == 2) ? rgb.bgr : rgb.rgb;
+    dst_floats[base + 0u * plane + pix] = (c.x - pc.mean0) * pc.scale0;
+    dst_floats[base + 1u * plane + pix] = (c.y - pc.mean1) * pc.scale1;
+    dst_floats[base + 2u * plane + pix] = (c.z - pc.mean2) * pc.scale2;
+  }
+}

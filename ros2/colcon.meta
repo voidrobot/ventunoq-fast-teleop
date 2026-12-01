@@ -1,0 +1,45 @@
+{
+  "names": {
+    "librealsense2": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_WITH_NEON=ON",
+        "-DFORCE_RSUSB_BACKEND=ON",
+        "-DBUILD_EXAMPLES=OFF",
+        "-DBUILD_GRAPHICAL_EXAMPLES=OFF",
+        "-DBUILD_TOOLS=OFF",
+        "-DBUILD_GLSL_EXTENSIONS=OFF",
+        "-DCHECK_FOR_UPDATES=OFF",
+        "-DENABLE_AI_ASSISTANT=OFF",
+        "-DBUILD_UNIT_TESTS=OFF"
+      ]
+    },
+    "realsense_qcom_bolt": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_WITH_QIRP=ON"
+      ]
+    },
+    "teleop_detection": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_WITH_QIRP=ON"
+      ]
+    },
+    "teleop_action": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release"
+      ]
+    },
+    "teleop_output_adapter": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release"
+      ]
+    },
+    "teleop_interfaces": {
+      "cmake-args": [
+        "-DCMAKE_BUILD_TYPE=Release"
+      ]
+    }
+  }
+}

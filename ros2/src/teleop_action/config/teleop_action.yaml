@@ -1,0 +1,13 @@
+hand_retargeting_node:
+  ros__parameters:
+    retargeting_adapter: "dex_retargeting_one_euro"
+    hand_config: "schunk_svh_hand_right.yml"
+    dex_retargeting:
+      canonicalize_input: true
+    dex_retargeting_one_euro:
+      canonicalize_input: true
+      min_cutoff: 1.0
+      beta: 1.5
+      d_cutoff: 2.5
+      velocity_deadzone: 2.0
+      deadband_rad: 0.0

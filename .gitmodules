@@ -1,0 +1,13 @@
+[submodule "void_agent_toolkit"]
+	path = void_agent_toolkit
+	url = https://github.com/voidrobot/void_agent_toolkit.git
+[submodule "references/dex-retargeting"]
+	path = references/dex-retargeting
+	url = https://github.com/dexsuite/dex-retargeting.git
+[submodule "ros2/extern/librealsense"]
+	path = sdk/librealsense
+	url = https://github.com/realsenseai/librealsense.git
+[submodule "ros2/extern/realsense-qcom-bolt"]
+	path = ros2/extern/realsense-qcom-bolt
+	url = https://github.com/voidrobot/realsense-qcom-bolt.git
+	branch = main

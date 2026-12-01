@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>teleop_detection</name>
+  <version>0.1.0</version>
+  <description>C++ rclcpp_components RTMPose-Hand Stereo 3D hand pose detection node with Qualcomm QIRP DMA-BUF Zero-Copy and Vulkan/QNN HTP acceleration.</description>
+  <maintainer email="void@ventunoq.local">void</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>ament_index_cpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>lib_mem_dmabuf</depend>
+  <depend>qrb_ros_transport_image_type</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>realsense_qcom_bolt</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>teleop_interfaces</depend>
+  <depend>tf2_ros</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

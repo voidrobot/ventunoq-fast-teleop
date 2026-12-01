@@ -1,0 +1,14 @@
+[project]
+name = "ventunoq-fast-teleop"
+version = "0.1.0"
+description = "Host-side Python workspace for ventunoq-fast-teleop (3D SAPIEN hand visualizer)."
+requires-python = ">=3.10"
+dependencies = [
+    "teleop-visualize",
+]
+
+[tool.uv.workspace]
+members = ["visualize"]
+
+[tool.uv.sources]
+teleop-visualize = { workspace = true }
