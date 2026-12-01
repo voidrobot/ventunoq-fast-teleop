@@ -57,7 +57,7 @@
     <parent link="thumb_0" />
     <child link="thumb_1" />
     <axis xyz="0 0 -1" />
-    <limit lower="-1.658062789" upper="1.658062789" effort="0.92" velocity="6.806784083" />
+    <limit lower="-1.30" upper="0.10" effort="0.92" velocity="6.806784083" />
   </joint>
   <link name="thumb_2">
     <inertial>

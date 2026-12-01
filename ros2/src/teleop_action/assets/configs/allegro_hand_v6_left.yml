@@ -10,9 +10,5 @@ retargeting:
   # Source refers to the retargeting input, which usually corresponds to the human hand
   target_link_human_indices: [ [ 0, 0, 0, 0, 0 ], [ 4, 8, 12, 16, 20 ] ]
 
-  # Regularization tuned via d455_848x480_30 592-frame grid sweep (reduces 20-DOF abduction swing & jerk)
-  normal_delta: 0.02
-  huber_delta: 0.03
-
   # A smaller alpha means stronger filtering, i.e. more smooth but also larger latency
   low_pass_alpha: 0.6
