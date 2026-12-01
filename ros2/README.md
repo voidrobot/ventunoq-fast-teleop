@@ -12,7 +12,7 @@ C++ ROS 2 Jazzy packages for the on-target hand teleoperation pipeline on Arduin
   - `DebugOverlayPublisher`: Asynchronous worker publishing a `2D skeleton overlay` JPEG stream on `/teleop_debug/overlay/image/compressed` only when a subscriber is active.
 - `teleop_action`:
   - `HandRetargetingNode`: Subscribes to `hand_pose_3d`, delegates to a configured `retargeting adapter` via `retargeting_factory`, and publishes `hand_joint_targets` (`HandJointTargets`).
-  - `DexRetargetingSolver`: C++17 native `dex-retargeting` core (`Pinocchio` + `NLopt` `LD_SLSQP` + `Eigen3`) supporting `Vector`/`DexPilot`, mimic joints, and 6 bundled robot hand URDF/YAML assets.
+  - `DexRetargetingSolver`: C++17 native `dex-retargeting` core (`Pinocchio` + `NLopt` `LD_SLSQP` + `Eigen3`) supporting `Vector`/`DexPilot`, mimic joints, and 7 bundled robot hand URDF/YAML assets.
 - `teleop_output_adapter`:
   - `VisualizerOutputNode`: Streams `joint targets` (`qpos`) over POSIX connected-UDP JSON to the host `SAPIEN 3D viewer`.
   - `RosJointOutputNode`: Publishes `joint targets` as standard ROS 2 topics (`joint_state` | `ros2_control_forward` | `ros2_control_trajectory`).

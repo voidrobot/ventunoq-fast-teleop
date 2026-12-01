@@ -62,10 +62,11 @@ Measured on **Arduino VENTUNO Q (`QCS8275`)** (`848×480 @ 60 Hz`, `30 Hz` infer
 
 ## Supported Robot Hands
 
-Includes ready-to-use configurations (left and right) for 6 robot hands:
+Includes ready-to-use configurations (left and right) for 7 robot hands:
 
 - `ability_hand`
 - `allegro_hand_v4`
+- `allegro_hand_v6`
 - `inspire_hand`
 - `leap_hand`
 - `schunk_svh_hand` (default)

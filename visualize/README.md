@@ -4,7 +4,7 @@ Standalone `uv` package on the `x86_64` host for real-time 3D visualization of `
 
 ## Bundled Assets (`visualize/assets/`)
 
-- Contains URDF, mesh (GLB/STL/OBJ), and 24 YAML configurations for 6 robot hand families: `ability_hand`, `allegro_hand_v4`, `inspire_hand`, `leap_hand`, `schunk_hand`, and `shadow_hand`.
+- Contains URDF, mesh (GLB/STL/OBJ/DAE), and 28 YAML configurations for 7 robot hand families: `ability_hand`, `allegro_hand_v4`, `allegro_hand_v6`, `inspire_hand`, `leap_hand`, `schunk_hand`, and `shadow_hand`.
 - Excluded from `target_sync.sh`. For upstream provenance and license details, see [assets/ORIGIN.md](assets/ORIGIN.md).
 
 ## Usage

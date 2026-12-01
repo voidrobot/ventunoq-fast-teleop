@@ -27,6 +27,7 @@ class _HandDisplayPreset:
 _HAND_DISPLAY_PRESETS: dict[str, _HandDisplayPreset] = {
     "ability": _HandDisplayPreset(scale=1.5, root_z=-0.15),
     "allegro_hand_v4": _HandDisplayPreset(scale=1.4, root_z=-0.05),
+    "allegro_hand_v6": _HandDisplayPreset(scale=1.4, root_z=-0.13),
     "inspire": _HandDisplayPreset(scale=1.0, root_z=-0.15),
     "leap": _HandDisplayPreset(scale=1.4, root_z=-0.15),
     "svh": _HandDisplayPreset(scale=1.5, root_z=-0.13),
