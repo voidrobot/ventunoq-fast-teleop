@@ -145,8 +145,8 @@ def main() -> None:
     parser.add_argument(
         "--dataset-dir",
         type=Path,
-        default=None,
-        help="Calibration dataset directory containing manifest.json and videos/ (default: <workspace-root>/archive/gigahands)",
+        required=True,
+        help="Calibration dataset directory containing manifest.json and videos/",
     )
     parser.add_argument("--max-frames", type=int, default=120)
     parser.add_argument(
@@ -156,13 +156,13 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    dataset_dir = args.dataset_dir or (args.workspace_root / "archive" / "gigahands")
+    dataset_dir = args.dataset_dir
     model_root = args.workspace_root / "models" / "rtmpose_hand"
     frames = sample_calibration_frames(dataset_dir, args.max_frames)
     if not frames:
         raise RuntimeError(
             f"No calibration video frames found under {dataset_dir}. "
-            "Download GigaHands videos via archive/gigahands/download_gigahands.py or pass --dataset-dir."
+            "Ensure --dataset-dir contains manifest.json and calibration videos."
         )
     print(f"Sampled {len(frames)} calibration frames from {dataset_dir}")
 

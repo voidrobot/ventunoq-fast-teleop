@@ -1,6 +1,6 @@
 # Robot Hand 3D Visualization Assets (`visualize/assets/`)
 
-- **Source**: `references/dex-retargeting` (`v0.5.0`, Copyright (c) 2023 Yuzhe Qin, MIT License — full text in `LICENSE.dex-retargeting`)
+- **Source**: [dexsuite/dex-retargeting](https://github.com/dexsuite/dex-retargeting) (`v0.5.0`, Copyright (c) 2023 Yuzhe Qin, MIT License — full text in `LICENSE.dex-retargeting`)
 - **Per-hand Licenses**: Individual robot hand URDF/mesh licenses are preserved in each `robots/hands/<hand>/LICENSE*` file.
 - **Included**:
   - 6 dexterous robot hands (`ability_hand`, `allegro_hand_v4`, `inspire_hand`, `leap_hand`, `schunk_hand`, `shadow_hand`) with `.urdf`, `_glb.urdf`, and visual/collision meshes.

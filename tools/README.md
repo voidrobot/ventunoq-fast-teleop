@@ -14,23 +14,19 @@ tools/host_ros2_build.sh
 
 ### Recording, Replay, and Diagnostics
 
-| Script | Role | Key Options |
-| :--- | :--- | :--- |
-| `tune_ir_exposure.py` | Standalone D455 `manual IR exposure` and gain tuner (`pyrealsense2` on host, `ctypes` `librealsense2.so` on target) | `--profile`, `--max-exposure`, `--max-gain`, `--roi-ratio`, `--warmup`, `--verify-frames`, `--lib` |
-| `record_bag.sh` | Record USB D455 Color + IR stereo `.mcap` ros2 bags | `--profile`, `--out`, `--ir-exposure`, `--ir-gain`, `--ir-auto-exposure`, `--preview-only`, `--duration`, `--domain` |
-| `play_bag_e2e.sh` | End-to-end bag replay with target pipeline and optional 2D/3D viewers | `--bag`, `--no-color-detector`, `--overlay`, `--visualize`, `--once`, `--domain`, `--hand-config`, `--retargeting-adapter` |
-| `view_overlay.sh` | View target `2D skeleton overlay` (`/teleop_debug/overlay/image/compressed`) | `--topic`, `--domain` |
-| `check_drop.sh` | Measure ROS 2 image topic FPS and timestamp drops | `--domain`, `--fps`, `--duration`, `--topics` |
+- `tune_ir_exposure.py`: Standalone D455 `manual IR exposure` and gain tuner (`pyrealsense2` on host, `ctypes` `librealsense2.so` on target).
+- `record_bag.sh`: Record USB D455 Color + IR stereo `.mcap` ros2 bags.
+- `play_bag_e2e.sh`: End-to-end bag replay with target pipeline and optional 2D/3D viewers.
+- `view_overlay.sh`: View target `2D skeleton overlay` (`/teleop_debug/overlay/image/compressed`).
+- `check_drop.sh`: Measure ROS 2 image topic FPS and timestamp drops.
 
 ### Host ROS 2 Docker and Target SSH Helpers
 
-| Script / Dir | Role |
-| :--- | :--- |
-| `docker/` | `Dockerfile` and `fastdds_shm_large.xml` for `ventunoq-fast-teleop/tmp-ros2:jazzy` |
-| `host_ros2_build.sh` / `host_ros2_run.sh` / `host_ros2_clean.sh` | Build, run commands inside, and remove the `host ROS 2 Docker image` |
-| `target_sync.sh` / `target_exec.sh` / `target_status.sh` | Non-interactive rsync deploy, remote SSH command execution, and target health check for `ventuno-q` |
+- `docker/`: `Dockerfile` and `fastdds_shm_large.xml` for `ventunoq-fast-teleop/tmp-ros2:jazzy`.
+- `host_ros2_build.sh` / `host_ros2_run.sh` / `host_ros2_clean.sh`: Build, run commands inside, and remove the `host ROS 2 Docker image`.
+- `target_sync.sh` / `target_exec.sh` / `target_status.sh`: Non-interactive rsync deploy, remote SSH command execution, and target health check for `ventuno-q`.
 
-## Internal Scripts (`tools/internal/`)
+## Internal Scripts 
 
 Invoked automatically inside Docker by the entrypoints above:
 
