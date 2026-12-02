@@ -86,9 +86,11 @@ Suggested path: docs/media/3d_viewer_showcase.png
 
 ## Getting Started & Documentation
 
-### Live Demo Guide
+### Guides
 
-See the [Live Demo Guide](docs/live-demo.md) for hardware prerequisites, one-time setup, and step-by-step live teleoperation launch.
+- [Setup Guide](docs/setup.md): One-time `host` and `target` prerequisites, model deployment, and workspace builds.
+- [Live Demo Guide](docs/live-demo.md): Step-by-step live camera teleoperation on `Arduino VENTUNO Q`.
+- [Rosbag Recording Guide](docs/rosbag-recording.md): Recording, verifying, and replaying synchronized RealSense `RGB` + `IR stereo` ros2 bags.
 
 ### Repository Modules
 
