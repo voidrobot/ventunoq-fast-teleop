@@ -45,7 +45,7 @@ All target nodes run inside a single ROS 2 container, sharing frames and message
 
 ## Performance
 
-Measured on **Arduino VENTUNO Q (`QCS8275`)** with **Intel RealSense D435i** (`848×480 @ 60 Hz`, `30 Hz` inference, `W8A16`, `n=2,739` detected frames, `drops=0`):
+Measured on **Arduino VENTUNO Q (`QCS8275`)** with **Intel RealSense D455** (`848×480 @ 60 Hz`, `30 Hz` inference):
 
 | Stage | Processing (Mean / P95) | End-to-End (Mean / P95) | Description |
 | :--- | :--- | :--- | :--- |
