@@ -1,5 +1,4 @@
 dataset/rosbags/
-models/rtmpose_hand/
 .venv/
 test_output/
 __pycache__/
