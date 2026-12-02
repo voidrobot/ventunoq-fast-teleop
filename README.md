@@ -10,7 +10,7 @@
 [![Live Demo](https://img.shields.io/badge/YouTube-Live%20Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/<VIDEO_ID>)
 -->
 
-`ventunoq-fast-teleop` demonstrates an end-to-end Qualcomm **QIRP DMA-BUF zero-copy** vision pipeline powered by [`realsense-qcom-bolt`](ros2/extern/realsense-qcom-bolt). It captures 3 synchronized Intel RealSense D455 streams (`RGB` + `IR stereo`) at 60 Hz inside a single `ROS 2 component container`, preprocesses frames directly via `Vulkan compute` on `Adreno 623`, runs `W8A16 static QDQ quantization` inference on `Qualcomm Hexagon HTP`, and solves robot hand retargeting at 30 Hz with **under 30 ms end-to-end latency from frame capture**—while keeping the target completely headless.
+`ventunoq-fast-teleop` demonstrates an end-to-end Qualcomm **QIRP DMA-BUF zero-copy** vision pipeline powered by [`realsense-qcom-bolt`](https://github.com/voidrobot/realsense-qcom-bolt). It captures 3 synchronized Intel RealSense D455 streams (`RGB` + `IR stereo`) at 60 Hz inside a single `ROS 2 component container`, preprocesses frames directly via `Vulkan compute` on `Adreno 623`, runs `W8A16 static QDQ quantization` inference on `Qualcomm Hexagon HTP`, and solves robot hand retargeting at 30 Hz with **under 30 ms end-to-end latency from frame capture**—while keeping the target completely headless.
 
 <!--
 SLOT A — HERO DEMO MEDIA
