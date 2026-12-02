@@ -19,6 +19,11 @@ Host ventuno-q
   IdentityFile ~/.ssh/id_ed25519
 ```
 
+> [!NOTE]
+> **Assumed defaults**: The commands below assume SSH alias `ventuno-q`, `target` user `arduino`, and `target` workspace path `/home/arduino/workspace/ventunoq-fast-teleop`. If your setup differs, override them as follows:
+> - **Different SSH alias**: set `export VENTUNO_HOST=<your-alias>` before running `tools/target_sync.sh` (or pass `--host <your-alias>`), and use `ssh <your-alias>`.
+> - **Different `target` user or path**: set `export VENTUNO_REMOTE_DIR=/home/<user>/workspace/ventunoq-fast-teleop` before running `tools/target_sync.sh` (or pass `--remote-dir <path>`), and pass `workspace_dir:=/home/<user>/workspace/ventunoq-fast-teleop` to `ros2 launch` in Step 4.
+
 ---
 
 ## One-Time Setup
@@ -101,12 +106,11 @@ cd ~/workspace/ventunoq-fast-teleop
 python3 tools/tune_ir_exposure.py --profile 848x480@60
 ```
 
-On the `host`, find the LAN IP (`<HOST_IP>`) reachable from the `target`:
+On the `host`, find the LAN IP (`<HOST_IP>`) reachable from the `target` (replace `<TARGET_IP>` with your `target`'s IPv4 address):
 
 ```bash
 # Run on Host
-TARGET_IP="$(ssh -G ventuno-q | awk '/^hostname / {print $2; exit}')"
-ip route get "${TARGET_IP}" | awk '{for(i=1;i<=NF;i++) if($i=="src") {print $(i+1); exit}}'
+ip route get <TARGET_IP> | awk '{for(i=1;i<=NF;i++) if($i=="src") {print $(i+1); exit}}'
 ```
 
 ### Step 2: Start Host `SAPIEN 3D viewer` (`Terminal 1 — Host`)
