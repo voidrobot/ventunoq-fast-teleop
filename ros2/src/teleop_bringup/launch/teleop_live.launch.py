@@ -162,6 +162,7 @@ def _launch_setup(context, *args, **kwargs):
     frame_stride = _resolve_frame_stride(
         LaunchConfiguration("frame_stride").perform(context), enable_camera, infra_profile
     )
+    enable_latency_stats = _parse_bool(LaunchConfiguration("enable_latency_stats").perform(context))
     container_cpu_affinity = _resolve_container_affinity(
         LaunchConfiguration("container_cpu_affinity").perform(context)
     )
@@ -286,6 +287,7 @@ def _launch_setup(context, *args, **kwargs):
                 "input_transport": input_transport,
                 "use_color_detector": use_color_detector,
                 "frame_stride": frame_stride,
+                "enable_latency_stats": enable_latency_stats,
                 "debug_overlay_cpu_affinity": overlay_cpu_affinity,
                 "color_topic": "/camera/camera/color/image_raw",
                 "color_info_topic": "/camera/camera/color/camera_info",
@@ -343,6 +345,7 @@ def generate_launch_description():
         DeclareLaunchArgument("ir_exposure", default_value="8000"),
         DeclareLaunchArgument("ir_gain", default_value="32"),
         DeclareLaunchArgument("frame_stride", default_value="auto"),
+        DeclareLaunchArgument("enable_latency_stats", default_value="true"),
         DeclareLaunchArgument("container_cpu_affinity", default_value="auto"),
         DeclareLaunchArgument("overlay_cpu_affinity", default_value="auto"),
         DeclareLaunchArgument(

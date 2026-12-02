@@ -90,6 +90,7 @@ ros2 launch teleop_bringup teleop_live.launch.py \
 | `rs2_backend` | `auto` | RealSense backend (`auto` \| `v4l2` \| `rsusb`) |
 | `color_profile` / `infra_profile` | `848x480x60` | D455 Color and IR stereo stream profiles |
 | `ir_auto_exposure` / `ir_exposure` / `ir_gain` | `false` / `8000` / `32` | Manual IR exposure (`us`) and gain settings |
+| `enable_latency_stats` | `true` | Record detected-hand E2E latencies in fixed ring buffers and print a shutdown summary (`Mean`/`P50`/`P95`) |
 | `retargeting_adapter` | `""` | Override `config/teleop_action.yaml` adapter (`dex_retargeting_one_euro` \| `dex_retargeting` \| `null`) |
 | `hand_config` | `""` | Override `config/teleop_action.yaml` hand YAML (YAML default: `schunk_svh_hand_right.yml`) |
 | `retargeting_params_file` | `""` | Custom ROS 2 parameter YAML for `hand_retargeting_node` |

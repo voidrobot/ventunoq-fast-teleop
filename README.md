@@ -45,18 +45,16 @@ All target nodes run inside a single ROS 2 container, sharing frames and message
 
 ## Performance
 
-Measured on **Arduino VENTUNO Q (`QCS8275`)** (`848×480 @ 60 Hz`, `30 Hz` inference):
+Measured on **Arduino VENTUNO Q (`QCS8275`)** with **Intel RealSense D435i** (`848×480 @ 60 Hz`, `30 Hz` inference, `W8A16`, `n=2,739` detected frames, `drops=0`):
 
-<!-- Placeholder values aligned with live OSD metrics; update with final benchmark measurements. -->
-
-| Stage | Processing Time | End-to-End (from Capture) | Description |
+| Stage | Processing (Mean / P95) | End-to-End (Mean / P95) | Description |
 | :--- | :--- | :--- | :--- |
-| Frame Transfer (`Xfer`) | — | `21.4 ms` | Camera capture to `QIRP DMA-BUF zero-copy` receipt |
-| Hand Pose (`Pose`) | `6.1 ms` | `27.5 ms` | GPU preprocessing + NPU inference + 3D triangulation |
-| Retargeting (`Rtgt`) | `0.3 ms` | `27.8 ms` | 3D hand pose to robot `joint targets` |
+| Frame Transfer (`Xfer`) | — | `17.6 ms` / `19.7 ms` | Camera capture to `QIRP DMA-BUF zero-copy` receipt |
+| Hand Pose (`Pose`) | `5.4 ms` / `8.0 ms` | `23.0 ms` / `25.6 ms` | GPU preprocessing + NPU inference + 3D triangulation |
+| Retargeting (`Rtgt`) | `0.2 ms` / `0.4 ms` | `24.3 ms` / `27.5 ms` | 3D hand pose to robot `joint targets` |
 
 > [!NOTE]
-> End-to-end latency is anchored to the camera's hardware capture timestamp (`FRAME_TIMESTAMP`, synchronized to the host OS system clock via `librealsense2` `GLOBAL_TIME` with UVC metadata)—not the host arrival or callback time. Thus, `Xfer` includes full USB transfer and driver latency.
+> End-to-end latency is anchored to the camera's hardware capture timestamp (`FRAME_TIMESTAMP`, synchronized to the host OS system clock via `librealsense2` `GLOBAL_TIME` with UVC metadata)—not the host arrival or callback time. Thus, `Xfer` includes full USB transfer and driver latency, and `Rtgt` end-to-end includes intra-process callback scheduling round-trip latency.
 
 ---
 

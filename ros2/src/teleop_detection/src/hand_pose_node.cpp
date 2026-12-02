@@ -82,6 +82,7 @@ HandPoseNode::HandPoseNode(const rclcpp::NodeOptions & options)
     throw std::invalid_argument(
       "frame_stride must be >= 1 (got " + std::to_string(frame_stride) + ")");
   }
+  enable_latency_stats_ = this->declare_parameter<bool>("enable_latency_stats", true);
 
 #ifdef BUILD_WITH_QIRP
   const std::string default_transport = "qirp";
@@ -144,6 +145,13 @@ HandPoseNode::HandPoseNode(const rclcpp::NodeOptions & options)
         use_color_detector ? view_c : nullptr,
         use_color_detector ? guide_calib : nullptr);
       const double pose_e2e_ms = compute_e2e_ms(this->now(), hdr.stamp);
+      if (enable_latency_stats_) {
+        if (res.detected) {
+          pose_latency_stats_.record(
+            xfer_e2e_ms, pose_e2e_ms, static_cast<double>(res.pipeline_ms), prev_detected_);
+        }
+        prev_detected_ = res.detected;
+      }
       publish_result(hdr, res);
       if (debug_overlay_->has_subscribers()) {
         DebugOverlayPublisher::OverlayTelemetry telemetry;
@@ -183,7 +191,80 @@ HandPoseNode::HandPoseNode(const rclcpp::NodeOptions & options)
     output_topic.c_str());
 }
 
-HandPoseNode::~HandPoseNode() = default;
+HandPoseNode::~HandPoseNode()
+{
+  // Tear down callbacks before reading lock-free stats buffers.
+  input_adapter_.reset();
+  sub_targets_.reset();
+  if (enable_latency_stats_) {
+    log_latency_summary();
+  }
+}
+
+void HandPoseNode::log_latency_summary() const
+{
+  const auto all_pose = pose_latency_stats_.summarize(false);
+  const auto rtgt = rtgt_latency_stats_.summarize();
+  if (all_pose.buffered == 0 && rtgt.buffered == 0) {
+    return;
+  }
+
+  auto log_pose_block = [this](const char * label, const PoseLatencySummary & s) {
+    if (s.xfer_e2e.count > 0) {
+      RCLCPP_INFO(
+        this->get_logger(),
+        "[latency_summary:%s] Xfer : mean=%.2f ms  p50=%.2f ms  p95=%.2f ms  [n=%zu]",
+        label, s.xfer_e2e.mean_ms, s.xfer_e2e.p50_ms, s.xfer_e2e.p95_ms, s.xfer_e2e.count);
+    }
+    if (s.pose_e2e.count > 0 && s.pose_proc.count > 0) {
+      RCLCPP_INFO(
+        this->get_logger(),
+        "[latency_summary:%s] Pose : mean=%.2f ms  p50=%.2f ms  p95=%.2f ms  "
+        "(proc: mean=%.2f ms  p50=%.2f ms  p95=%.2f ms)  [n=%zu]",
+        label,
+        s.pose_e2e.mean_ms, s.pose_e2e.p50_ms, s.pose_e2e.p95_ms,
+        s.pose_proc.mean_ms, s.pose_proc.p50_ms, s.pose_proc.p95_ms,
+        s.pose_e2e.count);
+    } else if (s.pose_proc.count > 0) {
+      RCLCPP_INFO(
+        this->get_logger(),
+        "[latency_summary:%s] Pose : e2e=n/a  (proc: mean=%.2f ms  p50=%.2f ms  p95=%.2f ms)  [n=%zu]",
+        label,
+        s.pose_proc.mean_ms, s.pose_proc.p50_ms, s.pose_proc.p95_ms,
+        s.pose_proc.count);
+    }
+  };
+
+  RCLCPP_INFO(
+    this->get_logger(),
+    "[latency_summary:all_detected] total=%zu (buf=%zu/%zu)",
+    all_pose.total_recorded, all_pose.buffered, PoseLatencyCollector<4096>::kCapacity);
+  log_pose_block("all_detected", all_pose);
+  if (rtgt.rtgt_e2e.count > 0 && rtgt.rtgt_proc.count > 0) {
+    RCLCPP_INFO(
+      this->get_logger(),
+      "[latency_summary:all_detected] Rtgt : mean=%.2f ms  p50=%.2f ms  p95=%.2f ms  "
+      "(proc: mean=%.2f ms  p50=%.2f ms  p95=%.2f ms)  [n=%zu]",
+      rtgt.rtgt_e2e.mean_ms, rtgt.rtgt_e2e.p50_ms, rtgt.rtgt_e2e.p95_ms,
+      rtgt.rtgt_proc.mean_ms, rtgt.rtgt_proc.p50_ms, rtgt.rtgt_proc.p95_ms,
+      rtgt.rtgt_e2e.count);
+  } else if (rtgt.rtgt_proc.count > 0) {
+    RCLCPP_INFO(
+      this->get_logger(),
+      "[latency_summary:all_detected] Rtgt : e2e=n/a  (proc: mean=%.2f ms  p50=%.2f ms  p95=%.2f ms)  [n=%zu]",
+      rtgt.rtgt_proc.mean_ms, rtgt.rtgt_proc.p50_ms, rtgt.rtgt_proc.p95_ms,
+      rtgt.rtgt_proc.count);
+  }
+
+  const auto steady_pose = pose_latency_stats_.summarize(true);
+  if (steady_pose.pose_proc.count > 0) {
+    RCLCPP_INFO(
+      this->get_logger(),
+      "[latency_summary:steady_tracking] n=%zu (excludes cold acquisition frames)",
+      steady_pose.pose_proc.count);
+    log_pose_block("steady_tracking", steady_pose);
+  }
+}
 
 void HandPoseNode::on_joint_targets(
   teleop_interfaces::msg::HandJointTargets::ConstSharedPtr msg)
@@ -194,6 +275,9 @@ void HandPoseNode::on_joint_targets(
     : std::numeric_limits<double>::quiet_NaN();
   last_retarget_e2e_ms_.store(dt_ms, std::memory_order_relaxed);
   last_retarget_proc_ms_.store(proc_ms, std::memory_order_relaxed);
+  if (enable_latency_stats_) {
+    rtgt_latency_stats_.record(dt_ms, proc_ms);
+  }
 }
 
 void HandPoseNode::publish_result(

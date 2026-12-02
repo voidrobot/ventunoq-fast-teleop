@@ -9,6 +9,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "teleop_detection/debug_overlay_publisher.hpp"
 #include "teleop_detection/hand_pose_backend.hpp"
+#include "teleop_detection/latency_stats_collector.hpp"
 #include "teleop_interfaces/msg/hand_joint_targets.hpp"
 #include "teleop_interfaces/msg/hand_pose3_d.hpp"
 
@@ -26,9 +27,15 @@ public:
 private:
   void publish_result(const std_msgs::msg::Header & header, const HandPoseResult & res);
   void on_joint_targets(teleop_interfaces::msg::HandJointTargets::ConstSharedPtr msg);
+  void log_latency_summary() const;
 
   // State, publishers, and processing backends declared BEFORE subscriptions so
   // destruction tears down ROS 2 callbacks first (safe under MultiThreadedExecutor).
+  bool enable_latency_stats_{true};
+  bool prev_detected_{false};
+  PoseLatencyCollector<4096> pose_latency_stats_;
+  RtgtLatencyCollector<4096> rtgt_latency_stats_;
+
   std::atomic<double> last_retarget_e2e_ms_{std::numeric_limits<double>::quiet_NaN()};
   std::atomic<double> last_retarget_proc_ms_{std::numeric_limits<double>::quiet_NaN()};
 
