@@ -37,6 +37,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run offscreen SAPIEN rendering without opening a GUI window.",
     )
     parser.add_argument(
+        "--show-ui",
+        action="store_true",
+        help="Show SAPIEN built-in ImGui panels (hidden by default for a clean 3D viewport).",
+    )
+    parser.add_argument(
         "--max-frames",
         type=int,
         default=0,
@@ -92,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         port=args.port,
         hand_config=args.hand_config,
         headless=args.headless,
+        show_ui=args.show_ui,
         max_frames=args.max_frames,
         timeout_s=args.timeout,
         save_frame=args.save_frame,

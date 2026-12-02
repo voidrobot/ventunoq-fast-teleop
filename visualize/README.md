@@ -54,7 +54,7 @@ uv run teleop-visualize --port 9870 --hand-config schunk_svh_hand_right.yml
 
 ## CLI Options
 
-- `teleop-visualize`: `--host` (`0.0.0.0`), `--port` (`9870`), `--hand-config`, `--headless`, `--max-frames` (`0`), `--timeout` (`0.0`), `--save-frame`, `--list-hands`, `--mock`, `--mock-pattern` (`wave`), `--mock-fps` (`60.0`)
+- `teleop-visualize`: `--host` (`0.0.0.0`), `--port` (`9870`), `--hand-config`, `--headless`, `--show-ui`, `--max-frames` (`0`), `--timeout` (`0.0`), `--save-frame`, `--list-hands`, `--mock`, `--mock-pattern` (`wave`), `--mock-fps` (`60.0`)
 - `teleop-visualize-mock`: `--host` (`127.0.0.1`), `--port` (`9870`), `--hand-config`, `--fps` (`60.0`), `--pattern` (`wave` | `grasp` | `zero`), `--freq` (`0.5`), `--duration` (`0.0`)
 
 ## Viewport Controls
@@ -72,7 +72,9 @@ uv run teleop-visualize --port 9870 --hand-config schunk_svh_hand_right.yml
 | `F` | Focus camera on selected link |
 | `Esc` | Clear selection |
 
-### Control Panel
+### Control Panel (`--show-ui`)
+
+SAPIEN built-in ImGui panels are hidden by default for a clean 3D viewport. Pass `--show-ui` to display them:
 
 | Section | Item | Purpose |
 | :--- | :--- | :--- |

@@ -12,6 +12,7 @@ from PIL import Image
 import sapien
 from sapien.asset import create_dome_envmap
 from sapien.utils import Viewer
+from sapien.utils.viewer.control_window import ControlWindow
 
 from teleop_visualize.assets import build_joint_index_map, resolve_hand_assets
 from teleop_visualize.mock_sender import DEFAULT_HAND_CONFIG, MockSenderConfig, MockTelemetryThread
@@ -55,6 +56,7 @@ class ViewerConfig:
     timeout_s: float = 0.0
     save_frame: str = ""
     prefer_glb: bool = True
+    show_ui: bool = False
     mock: bool = False
     mock_pattern: str = "wave"
     mock_fps: float = 60.0
@@ -175,6 +177,13 @@ class _RobotHandRig:
         self.robot.set_qpos(self.qpos)
 
 
+class _CameraOnlyControlWindow(ControlWindow):
+    """Keep SAPIEN mouse/WASD camera controls while hiding all ImGui panels."""
+
+    def get_ui_windows(self):
+        return []
+
+
 def _configure_viewer_scene(
     viewer: Viewer,
     scene: sapien.Scene,
@@ -215,7 +224,7 @@ def run_viewer(cfg: ViewerConfig) -> int:
         )
         camera.set_local_pose(cam_pose)
     else:
-        viewer = Viewer()
+        viewer = Viewer() if cfg.show_ui else Viewer(plugins=[_CameraOnlyControlWindow()])
         _configure_viewer_scene(viewer, scene, cam_pose)
 
     print(
