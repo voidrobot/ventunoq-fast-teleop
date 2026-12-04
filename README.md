@@ -5,8 +5,7 @@
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)](ros2/README.md)
 [![Target](https://img.shields.io/badge/Target-Arduino%20VENTUNO%20Q%20(QCS8275)-00979D)](ros2/README.md)
 [![Accelerators](https://img.shields.io/badge/Accelerators-Hexagon%20HTP%20%7C%20Adreno%20623%20Vulkan-3253DC)](models/README.md)
-[![Camera](https://img.shields.io/badge/Camera-Intel%20RealSense%20D455-0071C5)](ros2/README.md)
-[![Live Demo](https://img.shields.io/badge/YouTube-Live%20Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/CEj-uK8LIJI)
+[![Camera](https://img.shields.io/badge/Camera-Intel%20RealSense%20D455-0071C5)](ros2/README.md) 
 
 `ventunoq-fast-teleop` demonstrates an end-to-end Qualcomm **QIRP DMA-BUF zero-copy** vision pipeline powered by [`realsense-qcom-bolt`](https://github.com/voidrobot/realsense-qcom-bolt). It captures 3 synchronized Intel RealSense D455 streams (`RGB` + `IR stereo`) at 60 Hz inside a single `ROS 2 component container`, preprocesses frames directly via `Vulkan compute` on `Adreno 623`, runs `W8A16 static QDQ quantization` inference on `Qualcomm Hexagon HTP`, and solves robot hand retargeting at 30 Hz with **under 30 ms end-to-end latency from frame capture**—while keeping the target completely headless.
 
